@@ -4,68 +4,70 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Me – TAI TCM GmbH</title>
-  <meta name="description" content="Dr. Tai is a licensed TCM specialist trained in China with extensive experience in Switzerland. Professional diagnosis and holistic treatment approach.">
+  <meta name="description" content="Meet Xinbo Tai, a registered TCM naturopath trained in China with extensive clinical experience in Zürich.">
   <link rel="canonical" href="https://www.taitcm.ch/en/about.html">
+  <link rel="alternate" hreflang="de-CH" href="https://www.taitcm.ch/ueber-mich.html">
   <link rel="alternate" hreflang="en" href="https://www.taitcm.ch/en/about.html">
-<link rel="alternate" hreflang="de-CH" href="https://www.taitcm.ch/ueber-mich.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.taitcm.ch/ueber-mich.html">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TAI TCM GmbH">
+  <meta property="og:locale" content="en_CH">
+  <meta property="og:locale:alternate" content="de_CH">
+  <meta property="og:title" content="About Me – TAI TCM GmbH">
+  <meta property="og:description" content="Meet Xinbo Tai, a registered TCM naturopath trained in China with extensive clinical experience in Zürich.">
+  <meta property="og:url" content="https://www.taitcm.ch/en/about.html">
+  <meta property="og:image" content="https://www.taitcm.ch/assets/tcm-behandlung-tai-tcm-gmbh.jpg">
+  <meta property="og:image:alt" content="TAI TCM practice in Zürich Oerlikon">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Xinbo Tai",
-  "jobTitle": "TCM Naturopath",
-  "description": "Registered TCM naturopath with Swiss federal diploma. Over 30 years of clinical experience in acupuncture, Tuina and Traditional Chinese Medicine.",
-  "url": "https://www.taitcm.ch/en/about.html",
-  "worksFor": {
-    "@type": "MedicalClinic",
-    "name": "TAI TCM GmbH",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Schaffhauserstrasse 359",
-      "addressLocality": "Zurich",
-      "postalCode": "8050",
-      "addressCountry": "CH"
-    }
-  },
-  "knowsLanguage": ["de", "en", "zh"],
-  "hasCredential": [
+  "@graph": [
     {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "degree",
-      "recognizedBy": {
-        "@type": "Organization",
-        "name": "NAREG – National Register of Health Professions"
-      }
+      "@type": "AboutPage",
+      "@id": "https://www.taitcm.ch/en/about.html#webpage",
+      "url": "https://www.taitcm.ch/en/about.html",
+      "name": "About Me – TAI TCM GmbH",
+      "description": "Meet Xinbo Tai, a registered TCM naturopath trained in China with extensive clinical experience in Zürich.",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://www.taitcm.ch/#clinic"},
+      "mainEntity": {"@id": "https://www.taitcm.ch/#xinbo-tai"}
     },
     {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "certification",
-      "recognizedBy": {
-        "@type": "Organization",
-        "name": "EMR – Register of Empirical Medicine"
-      }
+      "@type": "MedicalClinic",
+      "@id": "https://www.taitcm.ch/#clinic",
+      "name": "TAI TCM GmbH",
+      "url": "https://www.taitcm.ch/",
+      "telephone": "+41448119955",
+      "email": "xinbotai@gmail.com",
+      "address": {"@type": "PostalAddress", "streetAddress": "Schaffhauserstrasse 359", "addressLocality": "Zürich", "postalCode": "8050", "addressCountry": "CH"},
+      "employee": {"@id": "https://www.taitcm.ch/#xinbo-tai"}
     },
     {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "certification",
-      "recognizedBy": {
-        "@type": "Organization",
-        "name": "ASCA – Swiss Foundation for Complementary Medicine"
-      }
+      "@type": "Person",
+      "@id": "https://www.taitcm.ch/#xinbo-tai",
+      "name": "Xinbo Tai",
+      "jobTitle": "TCM naturopath",
+      "url": "https://www.taitcm.ch/en/about.html",
+      "worksFor": {"@id": "https://www.taitcm.ch/#clinic"},
+      "knowsLanguage": ["de", "en", "cmn", "yue"],
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Foreign TCM diploma recognised by the Swiss Red Cross",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "Swiss Red Cross"
+        },
+        "identifier": "NHP-TCMHFP20187"
+      },
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": "Guangzhou University of Traditional Chinese Medicine", "address": {"@type": "PostalAddress", "addressCountry": "CN"}},
+      "memberOf": [{"@type": "Organization", "name": "EMR"}, {"@type": "Organization", "name": "ASCA"}]
     }
-  ],
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Guangzhou University of Traditional Chinese Medicine",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "CN"
-    }
-  }
+  ]
 }
 </script>
  <link rel="stylesheet" href="../style/style.css?v=20260419-3">
-<script src="../js/main.js?v=20260419-3" defer></script>
+<script src="../js/main.js?v=20261202-seo" defer></script>
 </head>
 
 <body data-page="about">

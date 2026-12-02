@@ -115,17 +115,17 @@ function loadFooter() {
     const base = getBasePath();
     const en = isEnglishPage();
     const map = en
-      ? { home: "en/index.html", costs: "en/costs.html", about: "en/about.html", contact: "en/contact.html", faq: "en/faq.html" }
-      : { home: "index.html", costs: "behandlungskosten.html", about: "ueber-mich.html", contact: "kontakt.html", faq: "faq.html" };
+      ? { home: "en/", costs: "en/costs.html", about: "en/about.html", contact: "en/contact.html", faq: "en/faq.html" }
+      : { home: "", costs: "behandlungskosten.html", about: "ueber-mich.html", contact: "kontakt.html", faq: "faq.html" };
 
     nav.querySelectorAll("a[data-page]").forEach(a => {
       const key = a.dataset.page;
-      if (!key || !map[key]) return;
+      if (!key || !Object.hasOwn(map, key)) return;
       a.href = join(base, map[key]);
     });
 
     const logoLink = header.querySelector(".logo-link");
-    if (logoLink) logoLink.href = join(base, en ? "en/index.html" : "index.html");
+    if (logoLink) logoLink.href = join(base, en ? "en/" : "");
   }
 
   function updateLangSwitchLinks() {
@@ -159,12 +159,12 @@ function loadFooter() {
 
     if (!en) {
       const enFile = deToEn[file] || "index.html";
-      deA.href = join(base, file);
-      enA.href = join(base, "en/" + enFile);
+      deA.href = join(base, file === "index.html" ? "" : file);
+      enA.href = join(base, enFile === "index.html" ? "en/" : "en/" + enFile);
     } else {
       const deFile = enToDe[file] || "index.html";
-      deA.href = join(base, deFile);
-      enA.href = join(base, "en/" + file);
+      deA.href = join(base, deFile === "index.html" ? "" : deFile);
+      enA.href = join(base, file === "index.html" ? "en/" : "en/" + file);
     }
 
     [deA, enA].forEach(a => {

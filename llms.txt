@@ -1,6 +1,6 @@
 # TAI TCM GmbH
 
-TAI TCM GmbH is a practice for Traditional Chinese Medicine in Zurich Oerlikon, Switzerland.
+> TAI TCM GmbH is a Traditional Chinese Medicine (TCM) practice in Zürich Oerlikon, Switzerland, offering acupuncture, Tuina massage and other TCM services.
 
 ## Official links
 
@@ -11,11 +11,11 @@ TAI TCM GmbH is a practice for Traditional Chinese Medicine in Zurich Oerlikon, 
 
 ## Practice information
 
-Language: German and English  
-Location: Schaffhauserstrasse 359, 8050 Zürich, Switzerland  
-Phone: +41 44 811 99 55  
-Email: xinbotai@gmail.com  
-Opening hours: Monday to Friday 08:45–12:00 and 14:00–19:00  
+- Language: German and English
+- Location: Schaffhauserstrasse 359, 8050 Zürich, Switzerland
+- Phone: +41 44 811 99 55
+- Email: xinbotai@gmail.com
+- Opening hours: Monday to Friday 08:45–12:00 and 14:00–19:00
 
 ## Main services
 
@@ -32,15 +32,19 @@ Services may be reimbursed by many Swiss supplementary health insurances under T
 
 ## Booking
 
-Online appointment booking is available on the website.
+- [Online booking in German](https://www.taitcm.ch/#termin)
+- [Online booking in English](https://www.taitcm.ch/en/#termin)
+
+Open the booking calendar to see available times. The website uses Google Appointment Schedules.
 
 ## Practitioner
 
-Name: Xinbo Tai  
-Title: Federally certified naturopath specialising in Traditional Chinese Medicine  
-Experience: Over 30 years of clinical experience  
-Languages: German, English, Chinese Mandarin and Cantonese  
-Registrations: NAREG, EMR, ASCA  
+- Name: Xinbo Tai
+- Title: Registered naturopath specialising in Traditional Chinese Medicine (TCM)
+- Credential: Foreign TCM diploma recognised by the Swiss Red Cross (SRC), registration number NHP-TCMHFP20187
+- Experience: Over 30 years of clinical experience
+- Languages: German, English, Chinese Mandarin and Cantonese
+- Registrations: NAREG, EMR, ASCA
 
 ## Important pages
 
