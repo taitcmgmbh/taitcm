@@ -1052,3 +1052,54 @@ html, body { overflow-x: hidden; }
     border-radius: 0;
   }
 }
+
+/* Optional analytics preferences, outside the site's content flow. */
+.analytics-settings {
+  position: fixed;
+  z-index: 11000;
+  inset-inline: 1rem;
+  inset-block-end: 1rem;
+  max-width: 34rem;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  margin-inline: auto;
+  padding: 1rem;
+  color: #183c30;
+  background: #fff;
+  border: 1px solid #183c30;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 20px #0003;
+}
+
+.analytics-settings[hidden] {
+  display: none;
+}
+
+.analytics-settings p {
+  margin-block: 0.5rem 0.75rem;
+}
+
+.analytics-settings > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.analytics-settings button {
+  cursor: pointer;
+  color: inherit;
+  background: #fff;
+  border: 1px solid currentColor;
+  border-radius: 0.3rem;
+  padding: 0.55rem 0.75rem;
+}
+
+.analytics-settings-link {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  border: 0;
+  background: none;
+  padding: 0;
+}

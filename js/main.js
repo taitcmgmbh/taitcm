@@ -176,21 +176,193 @@ function loadFooter() {
     });
   }
 
-  function injectGoogleTag() {
-    if (window.gtag_injected) return;
-    window.gtag_injected = true;
-    const GA_ID = "G-Q7RWQDS859";
+  const measurementId = "G-Q7RWQDS859";
+  const consentKey = "taitcm-analytics-consent-v1";
+  const analyticsDisabled = "ga-disable-" + measurementId;
+  const deniedConsent = {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied"
+  };
+  const interactionEvents = new Set(["booking_click", "contact_form_success", "phone_click", "email_click"]);
+  const lastLinkClick = new WeakMap();
+  let consentChoice;
+  let tagStarted = false;
+  let bookingTracked = false;
+
+  function readConsentChoice() {
+    try {
+      const value = localStorage.getItem(consentKey);
+      if (value === "granted" || value === "denied") return value;
+    } catch {
+      // If preferences cannot be stored, consent applies only to this page.
+    }
+  }
+
+  function startAnalytics() {
+    if (tagStarted || consentChoice !== "granted") return;
+    tagStarted = true;
+    window[analyticsDisabled] = false;
     window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    window.gtag = gtag;
-    gtag("js", new Date());
-    gtag("config", GA_ID);
-    setTimeout(function () {
-      const script = document.createElement("script");
-      script.async = true;
-      script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-      document.head.appendChild(script);
-    }, 1000);
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+    // The canonical excludes query parameters and fragments supplied by visitors.
+    const pageLocation = document.querySelector('link[rel="canonical"]').href;
+    window.gtag("consent", "default", deniedConsent);
+    window.gtag("consent", "update", { ...deniedConsent, analytics_storage: "granted" });
+    window.gtag("set", {
+      ads_data_redaction: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: pageLocation,
+      page_referrer: ""
+    });
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, { send_page_view: false });
+    window.gtag("event", "page_view", { send_to: measurementId });
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.referrerPolicy = "no-referrer";
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+    document.head.appendChild(script);
+  }
+
+  function trackInteraction(name, entryPoint) {
+    if (!tagStarted || consentChoice !== "granted" || !interactionEvents.has(name)) return;
+    const details = { send_to: measurementId, site_language: isEnglishPage() ? "en" : "de" };
+    if (entryPoint) details.booking_entry = entryPoint;
+    window.gtag("event", name, details);
+  }
+
+  function initInteractionTracking() {
+    document.addEventListener("click", event => {
+      if (!tagStarted || consentChoice !== "granted" || !(event.target instanceof Element)) return;
+      const booking = event.target.closest('a[href="#termin"], #terminBtn button');
+      if (booking) {
+        // The hero CTA and the calendar button are two steps of the same intent.
+        if (!bookingTracked) {
+          bookingTracked = true;
+          trackInteraction("booking_click", booking.matches("a") ? "hero" : "calendar");
+        }
+        return;
+      }
+
+      const link = event.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      if (!link) return;
+      const now = performance.now();
+      if (now - (lastLinkClick.get(link) ?? -Infinity) < 1000) return;
+      lastLinkClick.set(link, now);
+      trackInteraction(link.getAttribute("href").startsWith("tel:") ? "phone_click" : "email_click");
+    }, true);
+
+    document.addEventListener("contact-form-success", event => {
+      if (event.target === document.getElementById("kontaktForm")) {
+        trackInteraction("contact_form_success");
+      }
+    });
+  }
+
+  function clearAnalyticsCookies() {
+    const names = document.cookie.split(";").map(cookie => cookie.split("=")[0].trim());
+    for (const name of names) {
+      if (name !== "_ga" && name !== "_ga_Q7RWQDS859" && !/^_gcl_(?:au|aw|dc|gb|gs)$/.test(name)) continue;
+      document.cookie = name + "=; Max-Age=0; Path=/";
+      if (window.location.hostname === "taitcm.ch") {
+        document.cookie = name + "=; Max-Age=0; Path=/; Domain=taitcm.ch";
+      }
+    }
+  }
+
+  function withdrawAnalytics() {
+    window[analyticsDisabled] = true;
+    clearAnalyticsCookies();
+    // Discard the loaded Google script, including any destinations associated with it.
+    window.location.reload();
+  }
+
+  function initConsent() {
+    consentChoice = readConsentChoice();
+    window[analyticsDisabled] = consentChoice !== "granted";
+    if (consentChoice === "granted") startAnalytics();
+
+    const en = isEnglishPage();
+    const language = en ? {
+      title: "Analytics settings",
+      message: "With your permission, we use Google Analytics to measure visits and interactions. Booking and contact work without analytics.",
+      privacy: "Privacy policy",
+      deny: "Decline analytics",
+      allow: "Allow analytics"
+    } : {
+      title: "Analyse-Einstellungen",
+      message: "Mit Ihrer Zustimmung verwenden wir Google Analytics, um Seitenbesuche und Interaktionen zu messen. Terminbuchung und Kontakt funktionieren auch ohne Analyse.",
+      privacy: "Datenschutzerklärung",
+      deny: "Analyse ablehnen",
+      allow: "Analyse erlauben"
+    };
+    const panel = document.createElement("section");
+    panel.id = "analytics-settings";
+    panel.className = "analytics-settings";
+    panel.setAttribute("aria-label", language.title);
+    panel.hidden = Boolean(consentChoice);
+    panel.innerHTML = `
+      <strong>${language.title}</strong>
+      <p>${language.message} <a href="${en ? "./privacy.html" : "./datenschutz.html"}">${language.privacy}</a></p>
+      <div>
+        <button type="button" data-analytics-choice="denied">${language.deny}</button>
+        <button type="button" data-analytics-choice="granted">${language.allow}</button>
+      </div>`;
+    document.body.appendChild(panel);
+    let settingsTrigger;
+
+    function applyChoice(choice) {
+      consentChoice = choice;
+      panel.hidden = true;
+      if (choice === "granted") startAnalytics();
+      else if (tagStarted) withdrawAnalytics();
+      else clearAnalyticsCookies();
+      settingsTrigger?.focus();
+    }
+
+    document.addEventListener("click", event => {
+      if (!(event.target instanceof Element)) return;
+      const opener = event.target.closest("[data-analytics-settings]");
+      if (opener) {
+        settingsTrigger = opener;
+        panel.hidden = false;
+        panel.querySelector("button").focus();
+        return;
+      }
+      const button = event.target.closest("#analytics-settings [data-analytics-choice]");
+      if (!button) return;
+      const choice = button.dataset.analyticsChoice;
+      try {
+        localStorage.setItem(consentKey, choice);
+      } catch {
+        // Respect the choice even if the browser blocks local storage.
+      }
+      applyChoice(choice);
+    });
+
+    function syncConsent() {
+      const choice = readConsentChoice();
+      if (choice) applyChoice(choice);
+      else if (tagStarted) {
+        consentChoice = undefined;
+        withdrawAnalytics();
+      } else {
+        consentChoice = undefined;
+        panel.hidden = false;
+      }
+    }
+
+    window.addEventListener("storage", event => {
+      if (event.key === consentKey || event.key === null) syncConsent();
+    });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) syncConsent();
+    });
   }
 
   function initFaqAccordion() {
@@ -210,13 +382,14 @@ function loadFooter() {
     highlightCurrentPage();
     normalizeHeaderNavLinks();
     updateLangSwitchLinks();
-    injectGoogleTag();
   };
 
   document.addEventListener("DOMContentLoaded", function () {
     loadHeader();
     loadFooter();
     initFaqAccordion();
+    initInteractionTracking();
+    initConsent();
   });
 
 })();
