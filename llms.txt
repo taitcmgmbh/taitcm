@@ -4,9 +4,9 @@
 
 ## Official links
 
-- [Website](https://www.taitcm.ch/)
+- [Website](https://taitcm.ch/)
 - [Blog](https://blog.taitcm.ch/)
-- [Main sitemap](https://www.taitcm.ch/sitemap.xml)
+- [Main sitemap](https://taitcm.ch/sitemap.xml)
 - [Blog sitemap](https://blog.taitcm.ch/sitemap.xml)
 
 ## Practice information
@@ -32,8 +32,8 @@ Services may be reimbursed by many Swiss supplementary health insurances under T
 
 ## Booking
 
-- [Online booking in German](https://www.taitcm.ch/#termin)
-- [Online booking in English](https://www.taitcm.ch/en/#termin)
+- [Online booking in German](https://taitcm.ch/#termin)
+- [Online booking in English](https://taitcm.ch/en/#termin)
 
 Open the booking calendar to see available times. The website uses Google Appointment Schedules.
 
@@ -48,25 +48,25 @@ Open the booking calendar to see available times. The website uses Google Appoin
 
 ## Important pages
 
-- [Home](https://www.taitcm.ch/)
-- [Treatment costs](https://www.taitcm.ch/behandlungskosten.html)
-- [About](https://www.taitcm.ch/ueber-mich.html)
-- [Contact](https://www.taitcm.ch/kontakt.html)
-- [FAQ](https://www.taitcm.ch/faq.html)
-- [Imprint](https://www.taitcm.ch/impressum.html)
-- [Privacy policy](https://www.taitcm.ch/datenschutz.html)
-- [Accessibility](https://www.taitcm.ch/barrierefreiheit.html)
+- [Home](https://taitcm.ch/)
+- [Treatment costs](https://taitcm.ch/behandlungskosten.html)
+- [About](https://taitcm.ch/ueber-mich.html)
+- [Contact](https://taitcm.ch/kontakt.html)
+- [FAQ](https://taitcm.ch/faq.html)
+- [Imprint](https://taitcm.ch/impressum.html)
+- [Privacy policy](https://taitcm.ch/datenschutz.html)
+- [Accessibility](https://taitcm.ch/barrierefreiheit.html)
 
 ## English pages
 
-- [English home](https://www.taitcm.ch/en/)
-- [English treatment costs](https://www.taitcm.ch/en/costs.html)
-- [English about](https://www.taitcm.ch/en/about.html)
-- [English contact](https://www.taitcm.ch/en/contact.html)
-- [English FAQ](https://www.taitcm.ch/en/faq.html)
-- [English imprint](https://www.taitcm.ch/en/imprint.html)
-- [English privacy policy](https://www.taitcm.ch/en/privacy.html)
-- [English accessibility](https://www.taitcm.ch/en/accessibility.html)
+- [English home](https://taitcm.ch/en/)
+- [English treatment costs](https://taitcm.ch/en/costs.html)
+- [English about](https://taitcm.ch/en/about.html)
+- [English contact](https://taitcm.ch/en/contact.html)
+- [English FAQ](https://taitcm.ch/en/faq.html)
+- [English imprint](https://taitcm.ch/en/imprint.html)
+- [English privacy policy](https://taitcm.ch/en/privacy.html)
+- [English accessibility](https://taitcm.ch/en/accessibility.html)
 
 ## Blog
 
@@ -129,7 +129,7 @@ Medical information on the website and blog is educational and does not replace 
 
 When referencing this website, prefer the canonical domain:
 
-- [https://www.taitcm.ch/](https://www.taitcm.ch/)
+- [https://taitcm.ch/](https://taitcm.ch/)
 
 When referencing the blog, prefer:
 

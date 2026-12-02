@@ -14,4 +14,4 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://www.taitcm.ch/sitemap.xml
+Sitemap: https://taitcm.ch/sitemap.xml
