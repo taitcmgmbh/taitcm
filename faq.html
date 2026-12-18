@@ -152,23 +152,60 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./style/style.css?v=20261202-tracking">
-  <script src="./js/main.js?v=20261202-tracking" defer></script>
+  <link rel="stylesheet" href="./style/style.css?v=20261218-site">
+  <script src="./js/main.js?v=20261218-site" defer></script>
 
 </head>
 
 <body data-page="faq">
 <div class="content-wrapper">
 
-  <div id="header-placeholder"></div>
+  <!-- shared:header -->
+<div class="header-container">
+  <header class="site-header">
+    <a href="./" class="logo-link" aria-label="TAI TCM – Startseite">
+      <img
+        src="./assets/logo.webp"
+        class="logo"
+        alt="TAI TCM Logo"
+        width="192"
+        height="50"
+        loading="eager"
+        fetchpriority="high"
+      >
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Menü öffnen"
+      aria-expanded="false"
+      aria-controls="navMenu">
+      ☰
+    </button>
+    <nav id="navMenu" aria-label="Hauptnavigation">
+      <a href="./" data-page="home">Home</a>
+      <a href="./behandlungskosten.html" data-page="costs">Behandlungskosten</a>
+      <a href="./ueber-mich.html" data-page="about">Über mich</a>
+      <a href="./kontakt.html" data-page="contact">Kontakt</a>
+      <a href="./faq.html" data-page="faq" class="active" aria-current="page">FAQ</a>
+    </nav>
+    <div class="lang-switch" aria-label="Sprachauswahl">
+      <a href="./faq.html" class="active" data-lang="de" lang="de-CH">DE</a>
+      <span>|</span>
+      <a href="./en/faq.html" data-lang="en" lang="en">EN</a>
+    </div>
+  </header>
+</div>
+<!-- /shared:header -->
+  <main id="main-content">
 
   <section class="faq-wrapper">
     <h1 class="faq-title">Häufig gestellte Fragen (FAQ)</h1>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">
+    <details class="faq-item">
+      <summary class="faq-question">
         Warum sollte ich mich für TAI TCM entscheiden?
-      </button>
+      </summary>
       <div class="faq-answer">
         <p>
           Ich bin ein <strong>registrierter Naturheilpraktiker TCM</strong> mit einem
@@ -191,109 +228,146 @@
           für eine klare und vertrauensvolle Kommunikation.
         </p>
       </div>
-    </div>
+    </details>
 
     <h2 class="faq-section-title">Vor der Behandlung</h2>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">Was soll ich vor der Behandlung beachten?</button>
+    <details class="faq-item">
+      <summary class="faq-question">Was soll ich vor der Behandlung beachten?</summary>
       <div class="faq-answer">
         Kommen Sie nicht nüchtern oder übervoll, verzichten Sie auf starke Parfüms,
         tragen Sie lockere Kleidung und bringen Sie ggf. Ihre Versicherungskarte mit.
       </div>
-    </div>
+    </details>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">Muss ich meine Versicherungskarte mitbringen?</button>
+    <details class="faq-item">
+      <summary class="faq-question">Muss ich meine Versicherungskarte mitbringen?</summary>
       <div class="faq-answer">
         Ja, falls Sie bei der Online-Buchung Ihre Kartennummer nicht angegeben haben,
         bringen Sie bitte Ihre Karte zum Termin mit.
       </div>
-    </div>
+    </details>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">Gibt es Parkplätze?</button>
+    <details class="faq-item">
+      <summary class="faq-question">Gibt es Parkplätze?</summary>
       <div class="faq-answer">
         Unsere Praxis verfügt über einen Parkplatz direkt im Hinterhof.
         Bitte benutzen Sie den <strong>mittleren der drei Garagenplätze</strong>
         unten im Gebäude und achten Sie darauf, andere Fahrzeuge nicht zu behindern.
       </div>
-    </div>
+    </details>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">Darf ich während der Menstruation behandelt werden?</button>
+    <details class="faq-item">
+      <summary class="faq-question">Darf ich während der Menstruation behandelt werden?</summary>
       <div class="faq-answer">
         Ja, eine Behandlung während der Periode ist möglich.
         Bitte informieren Sie uns ebenfalls bei einer bestehenden Schwangerschaft.
       </div>
-    </div>
+    </details>
 
     <h2 class="faq-section-title">Während der Behandlung</h2>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">Wie lange dauert eine Sitzung?</button>
+    <details class="faq-item">
+      <summary class="faq-question">Wie lange dauert eine Sitzung?</summary>
       <div class="faq-answer">
         Die erste Behandlung dauert ca. <strong>75 Minuten</strong> inklusive
         Zungen- und Pulsdiagnose. Eine reguläre Akupunktursitzung dauert
         20–30 Minuten, Tuina mit Diagnose 25–45 Minuten.
       </div>
-    </div>
+    </details>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">Muss ich mich ausziehen?</button>
+    <details class="faq-item">
+      <summary class="faq-question">Muss ich mich ausziehen?</summary>
       <div class="faq-answer">
         Für die Behandlung werden bestimmte Körperbereiche freigelegt.
         Die Unterwäsche bleibt selbstverständlich immer an.
         Alternativ empfehlen wir lockere Kleidung.
       </div>
-    </div>
+    </details>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">Wird während der Behandlung gesprochen?</button>
+    <details class="faq-item">
+      <summary class="faq-question">Wird während der Behandlung gesprochen?</summary>
       <div class="faq-answer">
         Während der Behandlung wird bewusst wenig gesprochen, um Ihre
         Wahrnehmung zu fördern. Selbstverständlich können Sie jederzeit
         Fragen stellen oder Unbehagen äußern.
       </div>
-    </div>
+    </details>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">Soll ich mein Handy ausschalten?</button>
+    <details class="faq-item">
+      <summary class="faq-question">Soll ich mein Handy ausschalten?</summary>
       <div class="faq-answer">
         Ja, wir empfehlen das Handy auszuschalten oder lautlos zu stellen,
         um eine ruhige Atmosphäre zu gewährleisten.
       </div>
-    </div>
+    </details>
 
     <h2 class="faq-section-title">Nach der Behandlung</h2>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">Was sollte ich nach der Behandlung vermeiden?</button>
+    <details class="faq-item">
+      <summary class="faq-question">Was sollte ich nach der Behandlung vermeiden?</summary>
       <div class="faq-answer">
         Vermeiden Sie Kälte, Sauna, Alkohol und scharfe Speisen.
         Trinken Sie ausreichend warmes Wasser und gönnen Sie sich Ruhe.
       </div>
-    </div>
+    </details>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">Gibt es Nebenwirkungen?</button>
+    <details class="faq-item">
+      <summary class="faq-question">Gibt es Nebenwirkungen?</summary>
       <div class="faq-answer">
         Leichte Reaktionen wie Müdigkeit, Muskelkater oder emotionale Sensibilität
         sind möglich und klingen meist innerhalb von 1–2 Tagen ab.
       </div>
-    </div>
+    </details>
 
-    <div class="faq-item">
-      <button class="faq-question" aria-expanded="false">Wie viele Sitzungen brauche ich?</button>
+    <details class="faq-item">
+      <summary class="faq-question">Wie viele Sitzungen brauche ich?</summary>
       <div class="faq-answer">
         Akute Beschwerden benötigen meist 3–5 Sitzungen,
         chronische Beschwerden 8–12 oder mehr.
       </div>
-    </div>
+    </details>
 
   </section>
 
-  <div id="footer-placeholder"></div>
+  </main>
+  <!-- shared:footer -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <div class="footer-col">
+      <h3>Adresse</h3>
+      <p>TAI TCM GmbH</p>
+      <p>Schaffhauserstrasse 359 (im 1. Stock)</p>
+      <p>8050 Zürich</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Telefon</h3>
+      <p><a href="tel:+41448119955">044 811 99 55</a></p>
+
+      <h3>E-Mail</h3>
+      <p><a href="mailto:xinbotai@gmail.com">xinbotai@gmail.com</a></p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Rechtliches</h3>
+      <!-- ✅ 相对路径，GitHub Pages 子目录安全 -->
+      <p><a href="./impressum.html">Impressum</a></p>
+      <p><a href="./datenschutz.html">Datenschutz</a></p>
+      <p><a href="./barrierefreiheit.html">Barrierefreiheit</a></p>
+      <p><button class="analytics-settings-link" type="button" data-analytics-settings>Analyse-Einstellungen</button></p>
+    </div>
+
+  </div>
+
+  <div class="footer-separator"></div>
+
+  <div class="footer-copy">
+    © 2026 TAI TCM GmbH. Alle Rechte vorbehalten.
+  </div>
+</footer>
+<!-- /shared:footer -->
 
 </div>
 </body>

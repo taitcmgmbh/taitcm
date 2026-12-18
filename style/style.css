@@ -36,7 +36,7 @@ body {
   }
 }
 
-html, body { overflow-x: hidden; }
+body { overflow-wrap: anywhere; }
 
 .content-wrapper {
   max-width: 1100px;
@@ -75,7 +75,9 @@ html, body { overflow-x: hidden; }
   position: relative;
 }
 
-.logo { height: 50px; }
+.logo { width: 192px; max-width: 100%; height: auto; }
+.logo-link { min-width: 0; }
+.lang-switch a { min-width: 24px; min-height: 28px; display: grid; place-items: center; }
 
 .site-header #navMenu {
   flex: 1;
@@ -104,7 +106,7 @@ html, body { overflow-x: hidden; }
 .lang-switch a {
   text-decoration: none;
   color: var(--green);
-  opacity: 0.55;
+  opacity: 0.85;
   font-weight: 500;
 }
 
@@ -146,7 +148,7 @@ html, body { overflow-x: hidden; }
   display: inline-block;
   padding: 14px 30px;
   background: linear-gradient(180deg, var(--teal-light), var(--teal));
-  color: white;
+  color: var(--green);
   text-decoration: none;
   border: none;
   border-radius: 14px;
@@ -367,7 +369,17 @@ html, body { overflow-x: hidden; }
 }
 
 @media (max-width: 850px) {
-  .kontakt-container { flex-direction: column; }
+  .kontakt-container {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 32px 16px;
+  }
+  .kontakt-left, .kontakt-right { flex: auto; }
+}
+
+/* Leave room for a standard 304px verification widget on small phones. */
+@media (max-width: 367px) {
+  .kontakt-container { margin-inline: -8px; padding-inline: 0; }
 }
 
 .contact-section {
@@ -607,7 +619,8 @@ html, body { overflow-x: hidden; }
   line-height: 1.4;
 }
 
-.checkbox-line input {
+.kontakt-form .checkbox-line input[type="checkbox"] {
+  flex: 0 0 18px;
   margin-top: 4px;
   width: 18px;
   height: 18px;
@@ -672,19 +685,17 @@ html, body { overflow-x: hidden; }
   transition: transform 0.25s;
 }
 
-.faq-item.open .faq-question::after { content: "−"; }
+.faq-item[open] .faq-question::after { content: "−"; }
 
 .faq-answer {
-  display: none;
   padding-bottom: 25px;
   font-size: 17px;
   line-height: 1.7;
   color: var(--green-light);
 }
 
-.faq-item.open .faq-answer { display: block; }
-
-.faq-question[aria-expanded="true"]::after { content: "−"; }
+.faq-question { display: block; list-style: none; }
+.faq-question::-webkit-details-marker { display: none; }
 .faq-question[aria-expanded="false"]::after { content: "＋"; }
 
 /* ===========================================
@@ -822,6 +833,7 @@ html, body { overflow-x: hidden; }
 }
 
 .cert-item img {
+  height: auto;
   width: 100%;
   max-width: 360px;
   display: block;
@@ -849,73 +861,50 @@ html, body { overflow-x: hidden; }
    LIGHTBOX
 =========================================== */
 .lightbox {
-  position: fixed;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 99999;
-  padding: 20px;
-  background: rgba(0,0,0,0.85);
+  max-width: 94vw;
+  max-height: 94vh;
+  padding: 48px 12px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: white;
 }
-
-.lightbox.is-open { display: flex !important; }
-
-.lightbox__content {
-  position: relative;
-  max-width: 92vw;
-  max-height: 92vh;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
-  background: rgba(255,255,255,0.95);
-  padding: 18px;
-}
-
-.lightbox__img {
+.lightbox::backdrop { background: rgba(0,0,0,.85); }
+.lightbox img {
   display: block;
   max-width: 100%;
-  max-height: 80vh;
-  margin: 0 auto;
+  max-height: calc(90vh - 60px);
+  object-fit: contain;
 }
-
-.lightbox__close {
+.lightbox button {
   position: absolute;
-  top: 10px;
-  right: 12px;
+  top: 4px;
+  right: 8px;
   width: 40px;
   height: 40px;
   border: none;
   border-radius: 12px;
-  background: rgba(0,0,0,0.55);
-  color: #fff;
+  background: var(--green);
+  color: white;
   font-size: 26px;
   cursor: pointer;
 }
+.location-photo { max-width: 100%; }
+.location-photo img { max-width: 100%; height: auto; border-radius: 16px; }
+.cert-item { min-width: 0; }
+#termin { max-width: 900px; margin: 60px auto; padding: 0 20px; text-align: center; }
+#termin h2 { color: var(--green); margin-bottom: 24px; }
+#terminBtn { padding: 40px 0; }
+#calendarIframe, .map iframe { width: 100%; border: 0; border-radius: 12px; }
+.calendar-link { color: var(--green); }
 
 /* ===========================================
-   SUCCESS POPUP
+   CONTACT FEEDBACK
 =========================================== */
-.success-popup {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: #2ecc71;
-  color: white;
-  padding: 16px 22px;
-  border-radius: 12px;
-  font-size: 16px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-  opacity: 0;
-  transform: translateY(-15px);
-  transition: all .35s ease;
-  z-index: 9999;
-}
-
-.success-popup.show {
-  opacity: 1;
-  transform: translateY(0);
-}
+.form-status { color: var(--green); font-weight: 600; margin: 0; }
+.form-status:empty { display: none; }
+.form-status.error { color: #812121; }
+#message-note { margin: 0 0 8px; line-height: 1.5; }
+#message-note a { color: var(--green); }
 
 /* ===========================================
    MOBILE HEADER & HAMBURGER
@@ -932,7 +921,14 @@ html, body { overflow-x: hidden; }
     z-index: 10000;
   }
 
-  .menu-toggle {
+  .site-header:not(.interactive) { flex-wrap: wrap; }
+  .site-header:not(.interactive) #navMenu {
+    order: 3;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .site-header.interactive .menu-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -947,12 +943,14 @@ html, body { overflow-x: hidden; }
     margin: 0;
   }
 
-  .site-header #navMenu {
+  .site-header.interactive #navMenu {
     display: none;
     position: absolute;
     top: 64px;
     right: 0;
-    width: 260px;
+    width: min(260px, 100%);
+    max-height: 70vh;
+    overflow-y: auto;
     background: #fff;
     padding: 16px 18px;
     border-radius: 14px;
@@ -960,7 +958,7 @@ html, body { overflow-x: hidden; }
     z-index: 10000;
   }
 
-  .site-header #navMenu.show-menu { display: block; }
+  .site-header.interactive #navMenu.show-menu { display: block; }
 
   .site-header #navMenu a {
     display: block;
@@ -1103,3 +1101,28 @@ html, body { overflow-x: hidden; }
   background: none;
   padding: 0;
 }
+
+@media (max-width: 390px) {
+  .header-container { padding: 0 4px; }
+  .logo-link { width: calc(100% - 128px); }
+  .hero-content { padding-inline: 12px; }
+  .hero-content h1 { font-size: 28px; }
+  .card { padding-inline: 16px; }
+}
+
+[hidden] { display: none !important; }
+.back-home { margin-top: 40px; }
+.practice-facts, .location-photos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.practice-facts { padding: 40px 20px; text-align: center; }
+.practice-facts > div { padding: 0 40px; }
+.practice-facts > div:not(:last-child) { border-right: 1px solid rgba(14,47,36,.2); }
+.practice-facts > div > :first-child { font-size: 32px; font-weight: 800; color: var(--green); }
+.practice-facts > div > :last-child { font-size: 14px; color: var(--green-mid); margin-top: 4px; }
+.location-photos { gap: 40px; }
+.map { margin-top: 50px; }
+.map h2 { margin-bottom: 20px; color: var(--green); }
+.map iframe { max-width: 1100px; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.15); }

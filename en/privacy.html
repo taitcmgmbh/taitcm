@@ -54,13 +54,50 @@
   ]
 }
 </script>
- <link rel="stylesheet" href="../style/style.css?v=20261202-tracking">
-<script src="../js/main.js?v=20261202-tracking" defer></script>
+ <link rel="stylesheet" href="../style/style.css?v=20261218-site">
+<script src="../js/main.js?v=20261218-site" defer></script>
 </head>
 <body data-page="privacy">
 <div class="content-wrapper">
 
-  <div id="header-placeholder"></div>
+  <!-- shared:header -->
+<div class="header-container">
+  <header class="site-header">
+    <a href="./" class="logo-link" aria-label="TAI TCM – Home">
+      <img
+        src="../assets/logo.webp"
+        class="logo"
+        alt="TAI TCM Logo"
+        width="192"
+        height="50"
+        loading="eager"
+        fetchpriority="high"
+      >
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="navMenu">
+      ☰
+    </button>
+    <nav id="navMenu" aria-label="Main navigation">
+      <a href="./" data-page="home">Home</a>
+      <a href="./costs.html" data-page="costs">Costs</a>
+      <a href="./about.html" data-page="about">About</a>
+      <a href="./contact.html" data-page="contact">Contact</a>
+      <a href="./faq.html" data-page="faq">FAQ</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language switch">
+      <a href="../datenschutz.html" data-lang="de" lang="de-CH">DE</a>
+      <span>|</span>
+      <a href="../en/privacy.html" class="active" data-lang="en" lang="en">EN</a>
+    </div>
+  </header>
+</div>
+<!-- /shared:header -->
+  <main id="main-content">
 
   <section class="datenschutz-content">
     <h1>Privacy Policy</h1>
@@ -77,7 +114,7 @@
       8050 Zurich<br>
       Switzerland<br><br>
       Email: <a href="mailto:xinbotai@gmail.com">xinbotai@gmail.com</a><br>
-      Phone: <a href="tel:0448119955">+41 44 811 99 55</a>
+      Phone: <a href="tel:+41448119955">+41 44 811 99 55</a>
     </p>
 
     <h2>Collection and processing of personal data</h2>
@@ -145,12 +182,48 @@
       In case of discrepancies, the German version of this website shall prevail.
     </p>
 
-    <p style="margin-top:40px;">
+    <p class="back-home">
       <a href="./">&larr; Back to homepage</a>
     </p>
   </section>
 
-  <div id="footer-placeholder"></div>
+  </main>
+  <!-- shared:footer -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <div class="footer-col">
+      <h3>Address</h3>
+      <p>TAI TCM GmbH</p>
+      <p>Schaffhauserstrasse 359 (1st floor)</p>
+      <p>8050 Zurich</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Phone</h3>
+      <p><a href="tel:+41448119955">044 811 99 55</a></p>
+
+      <h3>Email</h3>
+      <p><a href="mailto:xinbotai@gmail.com">xinbotai@gmail.com</a></p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Legal</h3>
+      <p><a href="./imprint.html">Imprint</a></p>
+      <p><a href="./privacy.html">Privacy Policy</a></p>
+      <p><a href="./accessibility.html">Accessibility</a></p>
+      <p><button class="analytics-settings-link" type="button" data-analytics-settings>Analytics settings</button></p>
+    </div>
+
+  </div>
+
+  <div class="footer-separator"></div>
+
+  <div class="footer-copy">
+    © 2026 TAI TCM GmbH. All rights reserved.
+  </div>
+</footer>
+<!-- /shared:footer -->
 
 </div>
 </body>

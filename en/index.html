@@ -107,14 +107,50 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="../style/style.css?v=20261202-tracking">
-<script src="../js/main.js?v=20261202-tracking" defer></script>
+  <link rel="stylesheet" href="../style/style.css?v=20261218-site">
+<script src="../js/main.js?v=20261218-site" defer></script>
 </head>
 
 <body data-page="home">
 <div class="content-wrapper">
 
-  <div id="header-placeholder"></div>
+  <!-- shared:header -->
+<div class="header-container">
+  <header class="site-header">
+    <a href="./" class="logo-link" aria-label="TAI TCM – Home">
+      <img
+        src="../assets/logo.webp"
+        class="logo"
+        alt="TAI TCM Logo"
+        width="192"
+        height="50"
+        loading="eager"
+        fetchpriority="high"
+      >
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="navMenu">
+      ☰
+    </button>
+    <nav id="navMenu" aria-label="Main navigation">
+      <a href="./" data-page="home" class="active" aria-current="page">Home</a>
+      <a href="./costs.html" data-page="costs">Costs</a>
+      <a href="./about.html" data-page="about">About</a>
+      <a href="./contact.html" data-page="contact">Contact</a>
+      <a href="./faq.html" data-page="faq">FAQ</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language switch">
+      <a href="../" data-lang="de" lang="de-CH">DE</a>
+      <span>|</span>
+      <a href="../en/" class="active" data-lang="en" lang="en">EN</a>
+    </div>
+  </header>
+</div>
+<!-- /shared:header -->
 
   <main id="main-content">
 
@@ -130,18 +166,18 @@
       </div>
     </section>
     
-<div style="display:flex; justify-content:center; gap:0; flex-wrap:wrap; padding:40px 20px; text-align:center;">
-  <div style="padding:0 40px; border-right:1px solid rgba(14,47,36,0.2);">
-    <div style="font-size:32px; font-weight:800; color:#0E2F24;">30+</div>
-    <div style="font-size:14px; color:#244b3a; margin-top:4px;">Years of experience</div>
+<div class="practice-facts">
+  <div>
+    <div>30+</div>
+    <div>Years of experience</div>
   </div>
-  <div style="padding:0 40px; border-right:1px solid rgba(14,47,36,0.2);">
-    <div style="font-size:32px; font-weight:800; color:#0E2F24;">590</div>
-    <div style="font-size:14px; color:#244b3a; margin-top:4px;">Supplementary insurance</div>
+  <div>
+    <div>590</div>
+    <div>Supplementary insurance</div>
   </div>
-  <div style="padding:0 40px;">
-    <div style="font-size:32px; font-weight:800; color:#0E2F24;">EN</div>
-    <div style="font-size:14px; color:#244b3a; margin-top:4px;">English spoken</div>
+  <div>
+    <div>EN</div>
+    <div>English spoken</div>
   </div>
 </div>
     
@@ -194,24 +230,22 @@
       </div>
       <div class="clinic-photos__grid clinic-photos__grid--two">
         <figure class="clinic-photo">
-          <button class="clinic-photo__btn" type="button"
-            data-img="../assets/Akupunktur-Raum-Oerlikon.webp"
+          <a class="clinic-photo__btn" href="../assets/Akupunktur-Raum-Oerlikon.webp" data-img="../assets/Akupunktur-Raum-Oerlikon.webp"
             data-alt="Acupuncture treatment room in Zurich Oerlikon"
             aria-label="Enlarge image: Acupuncture room">
             <img src="../assets/Akupunktur-Raum-Oerlikon.webp"
                  alt="Acupuncture treatment room in Zurich Oerlikon"
                  width="600" height="400" loading="lazy">
-          </button>
+          </a>
         </figure>
         <figure class="clinic-photo">
-          <button class="clinic-photo__btn" type="button"
-            data-img="../assets/Massage-Raum-Oerlikon.webp"
+          <a class="clinic-photo__btn" href="../assets/Massage-Raum-Oerlikon.webp" data-img="../assets/Massage-Raum-Oerlikon.webp"
             data-alt="Massage treatment room in Zurich Oerlikon"
             aria-label="Enlarge image: Massage room">
             <img src="../assets/Massage-Raum-Oerlikon.webp"
                  alt="Massage treatment room in Zurich Oerlikon"
                  width="600" height="400" loading="lazy">
-          </button>
+          </a>
         </figure>
       </div>
     </section>
@@ -220,38 +254,38 @@
       <h2>Testimonials</h2>
       <p class="subtitle">What our patients say</p>
       <div class="testimonial-grid">
-        <div class="card">
+        <div class="card" lang="de">
           <p class="stars">★★★★★</p>
           <p>„Ein grosses Lob an Herr Tai! Er begleitet mich seit Jahren.
           Sehr professionell, ein herausragender Spezialist für TCM. Absolut empfehlenswert."</p>
           <p class="author">— Marija D.</p>
         </div>
-        <div class="card">
+        <div class="card" lang="de">
           <p class="stars">★★★★★</p>
           <p>„Ich war schon mit verschiedenen Problemen bei Hr. Tai und seine Behandlung hat immer gut geholfen.
           Ich war auch schon in anderen TCM, aber seine manuelle Arbeit finde ich deutlich besser."</p>
           <p class="author">— Karin H.</p>
         </div>
-        <div class="card">
+        <div class="card" lang="en">
           <p class="stars">★★★★★</p>
           <p>„Tai 醫師 is a highly skilled third-generation TCM practitioner with extensive expertise
           in both acupuncture and chiropractic. I would confidently recommend him to anyone seeking
           authentic, results-driven Traditional Chinese Medicine care."</p>
           <p class="author">— Lim J.</p>
         </div>
-        <div class="card">
+        <div class="card" lang="de">
           <p class="stars">★★★★★</p>
           <p>„Dr. Tai ist sehr kompetent und professionell, ausserdem versteht gut Deutsch.
           Seine Behandlungen haben immer eine hervorragende Wirkung. Ich kann ihn nur weiter empfehlen."</p>
           <p class="author">— Moni H.</p>
         </div>
-        <div class="card">
+        <div class="card" lang="en">
           <p class="stars">★★★★★</p>
           <p>„Dr Tai is a very reliable and very experienced doctor.
           He knows what he is doing and knows how to handle the problems you have."</p>
           <p class="author">— Joe Z.</p>
         </div>
-        <div class="card">
+        <div class="card" lang="de">
           <p class="stars">★★★★★</p>
           <p>„Fühlte mich jederzeit sehr wohl und verstanden. Mein Anliegen wurde ernst genommen und entsprechend behandelt. Komme immer wieder gerne 👍😁"</p>
           <p class="author">— Ines C.</p>
@@ -259,42 +293,62 @@
       </div>
     </section>
 
-    <section id="termin" style="max-width:900px; margin:60px auto; padding:0 20px;">
-      <h2 style="text-align:center; color:#0E2F24; margin-bottom:24px;">
+    <section id="termin">
+      <h2>
         Book Appointment Online
       </h2>
-      <div id="terminBtn" style="text-align:center; padding:40px 0;">
-        <button onclick="loadCalendar()" class="btn-hero">
+      <div id="terminBtn" hidden>
+        <button type="button" class="btn-hero">
           Open Calendar
         </button>
       </div>
-      <div id="terminFrame" style="display:none;">
+      <div id="terminFrame" hidden>
         <iframe
-          id="calendarIframe"
-          width="100%"
-          height="600"
-          frameborder="0"
-          title="Book appointment at TAI TCM GmbH"
-          style="border-radius:12px;">
-        </iframe>
+          id="calendarIframe" height="600" title="Book appointment at TAI TCM GmbH"></iframe>
       </div>
+      <p><a class="calendar-link" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0jOrw-hPHEO957S6RZcBGwPS0rY0i-FUDVJ6Sfv0rNPMCD3MPv0u5TgITgNzB7ugn0w7aoWx57?gv=true" target="_blank" rel="noopener noreferrer">Open Google Calendar in a new tab</a></p>
     </section>
 
   </main>
 
-  <div id="footer-placeholder"></div>
+  <!-- shared:footer -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <div class="footer-col">
+      <h3>Address</h3>
+      <p>TAI TCM GmbH</p>
+      <p>Schaffhauserstrasse 359 (1st floor)</p>
+      <p>8050 Zurich</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Phone</h3>
+      <p><a href="tel:+41448119955">044 811 99 55</a></p>
+
+      <h3>Email</h3>
+      <p><a href="mailto:xinbotai@gmail.com">xinbotai@gmail.com</a></p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Legal</h3>
+      <p><a href="./imprint.html">Imprint</a></p>
+      <p><a href="./privacy.html">Privacy Policy</a></p>
+      <p><a href="./accessibility.html">Accessibility</a></p>
+      <p><button class="analytics-settings-link" type="button" data-analytics-settings>Analytics settings</button></p>
+    </div>
+
+  </div>
+
+  <div class="footer-separator"></div>
+
+  <div class="footer-copy">
+    © 2026 TAI TCM GmbH. All rights reserved.
+  </div>
+</footer>
+<!-- /shared:footer -->
 
 </div>
-
-<script>
-function loadCalendar() {
-  document.getElementById("terminBtn").style.display = "none";
-  document.getElementById("terminFrame").style.display = "block";
-  document.getElementById("calendarIframe").src =
-    "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0jOrw-hPHEO957S6RZcBGwPS0rY0i-FUDVJ6Sfv0rNPMCD3MPv0u5TgITgNzB7ugn0w7aoWx57?gv=true";
-  document.getElementById("termin").scrollIntoView({behavior: "smooth"});
-}
-</script>
 
 </body>
 </html>

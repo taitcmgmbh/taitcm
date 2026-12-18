@@ -66,14 +66,51 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./style/style.css?v=20261202-tracking">
-  <script src="./js/main.js?v=20261202-tracking" defer></script>
+  <link rel="stylesheet" href="./style/style.css?v=20261218-site">
+  <script src="./js/main.js?v=20261218-site" defer></script>
 </head>
 
 <body data-page="about">
   <div class="content-wrapper">
 
-    <div id="header-placeholder"></div>
+    <!-- shared:header -->
+<div class="header-container">
+  <header class="site-header">
+    <a href="./" class="logo-link" aria-label="TAI TCM – Startseite">
+      <img
+        src="./assets/logo.webp"
+        class="logo"
+        alt="TAI TCM Logo"
+        width="192"
+        height="50"
+        loading="eager"
+        fetchpriority="high"
+      >
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Menü öffnen"
+      aria-expanded="false"
+      aria-controls="navMenu">
+      ☰
+    </button>
+    <nav id="navMenu" aria-label="Hauptnavigation">
+      <a href="./" data-page="home">Home</a>
+      <a href="./behandlungskosten.html" data-page="costs">Behandlungskosten</a>
+      <a href="./ueber-mich.html" data-page="about" class="active" aria-current="page">Über mich</a>
+      <a href="./kontakt.html" data-page="contact">Kontakt</a>
+      <a href="./faq.html" data-page="faq">FAQ</a>
+    </nav>
+    <div class="lang-switch" aria-label="Sprachauswahl">
+      <a href="./ueber-mich.html" class="active" data-lang="de" lang="de-CH">DE</a>
+      <span>|</span>
+      <a href="./en/about.html" data-lang="en" lang="en">EN</a>
+    </div>
+  </header>
+</div>
+<!-- /shared:header -->
+  <main id="main-content">
 
     <section class="hero-split">
       <div class="hero-overlay">
@@ -109,50 +146,37 @@
     </section>
 
     <section class="certificates" aria-label="Zertifikate und Anerkennungen">
-      <h3 class="cert-title">Anerkannte Qualifikationen & Registrierungen</h3>
+      <h2 class="cert-title">Anerkannte Qualifikationen & Registrierungen</h2>
 
       <div class="cert-single">
-        <button class="cert-item" type="button"
-          data-img="./assets/nareg.png"
+        <a class="cert-item" href="./assets/nareg.png" data-img="./assets/nareg.png"
           aria-label="NAREG Registrierung vergrößern">
-          <img src="./assets/nareg.png" alt="NAREG Registrierung">
-        </button>
+          <img src="./assets/previews/nareg.webp" width="480" height="359" loading="lazy" decoding="async" alt="NAREG Registrierung">
+        </a>
       </div>
 
       <div class="cert-grid-2x2">
-        <button class="cert-item" type="button"
-          data-img="./assets/emr1.png"
+        <a class="cert-item" href="./assets/emr1.png" data-img="./assets/emr1.png"
           aria-label="EMR Zertifikat 1 vergrößern">
-          <img src="./assets/emr1.png" alt="EMR Zertifikat 1">
-        </button>
+          <img src="./assets/previews/emr1.webp" width="480" height="678" loading="lazy" decoding="async" alt="EMR Zertifikat 1">
+        </a>
 
-        <button class="cert-item" type="button"
-          data-img="./assets/emr2.png"
+        <a class="cert-item" href="./assets/emr2.png" data-img="./assets/emr2.png"
           aria-label="EMR Zertifikat 2 vergrößern">
-          <img src="./assets/emr2.png" alt="EMR Zertifikat 2">
-        </button>
+          <img src="./assets/previews/emr2.webp" width="480" height="677" loading="lazy" decoding="async" alt="EMR Zertifikat 2">
+        </a>
 
-        <button class="cert-item" type="button"
-          data-img="./assets/emr3.png"
+        <a class="cert-item" href="./assets/emr3.png" data-img="./assets/emr3.png"
           aria-label="EMR Zertifikat 3 vergrößern">
-          <img src="./assets/emr3.png" alt="EMR Zertifikat 3">
-        </button>
+          <img src="./assets/previews/emr3.webp" width="480" height="679" loading="lazy" decoding="async" alt="EMR Zertifikat 3">
+        </a>
 
-        <button class="cert-item" type="button"
-          data-img="./assets/asca.png"
+        <a class="cert-item" href="./assets/asca.png" data-img="./assets/asca.png"
           aria-label="ASCA Anerkennung vergrößern">
-          <img src="./assets/asca.png" alt="ASCA Anerkennung">
-        </button>
+          <img src="./assets/previews/asca.webp" width="480" height="680" loading="lazy" decoding="async" alt="ASCA Anerkennung">
+        </a>
       </div>
     </section>
-
-    <div class="lightbox" id="certLightbox" aria-hidden="true">
-      <div class="lightbox__backdrop"></div>
-      <div class="lightbox__content">
-        <button class="lightbox__close" type="button" aria-label="Schliessen">×</button>
-        <img class="lightbox__img" alt="">
-      </div>
-    </div>
 
     <section class="spezial-wrapper">
       <h2>Spezialgebiete TCM bei folgenden Beschwerden:</h2>
@@ -226,77 +250,62 @@
       </ul>
     </section>
 
-    <section id="termin" style="max-width:900px; margin:60px auto; padding:0 20px;">
-      <h2 style="text-align:center; color:#0E2F24; margin-bottom:24px;">
+    <section id="termin">
+      <h2>
         Termin online buchen
       </h2>
-      <div id="terminBtn" style="text-align:center; padding:40px 0;">
-        <button onclick="loadCalendar()" class="btn-hero">
+      <div id="terminBtn" hidden>
+        <button type="button" class="btn-hero">
           Kalender öffnen
         </button>
       </div>
-      <div id="terminFrame" style="display:none;">
+      <div id="terminFrame" hidden>
         <iframe
-          id="calendarIframe"
-          width="100%"
-          height="600"
-          frameborder="0"
-          title="Termin bei TAI TCM GmbH buchen"
-          style="border-radius:12px;">
-        </iframe>
+          id="calendarIframe" height="600" title="Termin bei TAI TCM GmbH buchen"></iframe>
       </div>
+      <p><a class="calendar-link" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0jOrw-hPHEO957S6RZcBGwPS0rY0i-FUDVJ6Sfv0rNPMCD3MPv0u5TgITgNzB7ugn0w7aoWx57?gv=true" target="_blank" rel="noopener noreferrer">Google Kalender in einem neuen Tab öffnen</a></p>
     </section>
 
-    <div id="footer-placeholder"></div>
+    </main>
+  <!-- shared:footer -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <div class="footer-col">
+      <h3>Adresse</h3>
+      <p>TAI TCM GmbH</p>
+      <p>Schaffhauserstrasse 359 (im 1. Stock)</p>
+      <p>8050 Zürich</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Telefon</h3>
+      <p><a href="tel:+41448119955">044 811 99 55</a></p>
+
+      <h3>E-Mail</h3>
+      <p><a href="mailto:xinbotai@gmail.com">xinbotai@gmail.com</a></p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Rechtliches</h3>
+      <!-- ✅ 相对路径，GitHub Pages 子目录安全 -->
+      <p><a href="./impressum.html">Impressum</a></p>
+      <p><a href="./datenschutz.html">Datenschutz</a></p>
+      <p><a href="./barrierefreiheit.html">Barrierefreiheit</a></p>
+      <p><button class="analytics-settings-link" type="button" data-analytics-settings>Analyse-Einstellungen</button></p>
+    </div>
 
   </div>
 
-  <script>
-    function loadCalendar() {
-      document.getElementById("terminBtn").style.display = "none";
-      document.getElementById("terminFrame").style.display = "block";
-      document.getElementById("calendarIframe").src =
-        "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0jOrw-hPHEO957S6RZcBGwPS0rY0i-FUDVJ6Sfv0rNPMCD3MPv0u5TgITgNzB7ugn0w7aoWx57?gv=true";
-      document.getElementById("termin").scrollIntoView({ behavior: "smooth" });
-    }
-  </script>
+  <div class="footer-separator"></div>
 
-  <script>
-    (function () {
-      const lightbox = document.getElementById("certLightbox");
-      if (!lightbox) return;
+  <div class="footer-copy">
+    © 2026 TAI TCM GmbH. Alle Rechte vorbehalten.
+  </div>
+</footer>
+<!-- /shared:footer -->
 
-      const imgEl = lightbox.querySelector(".lightbox__img");
-      const closeBtn = lightbox.querySelector(".lightbox__close");
-      const backdrop = lightbox.querySelector(".lightbox__backdrop");
+  </div>
 
-      function openLightbox(src, alt) {
-        imgEl.src = src;
-        imgEl.alt = alt || "";
-        lightbox.classList.add("is-open");
-        document.body.style.overflow = "hidden";
-        lightbox.setAttribute("aria-hidden", "false");
-      }
-
-      function closeLightbox() {
-        lightbox.classList.remove("is-open");
-        imgEl.src = "";
-        document.body.style.overflow = "";
-        lightbox.setAttribute("aria-hidden", "true");
-      }
-
-      document.addEventListener("click", function (e) {
-        const btn = e.target.closest(".cert-item");
-        if (btn) openLightbox(btn.dataset.img, btn.querySelector("img")?.alt);
-      });
-
-      closeBtn.addEventListener("click", closeLightbox);
-      backdrop.addEventListener("click", closeLightbox);
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeLightbox();
-      });
-    })();
-  </script>
-</body>
+  </body>
 </html>

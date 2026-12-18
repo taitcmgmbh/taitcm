@@ -1,0 +1,38 @@
+name: Website checks
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check markup, shared fragments, links and SEO
+        run: |
+          python tools/render.py --check
+          python tools/check.py
+          node --check js/main.js
+          node --check tools/browser.cjs
+      - name: Install test browsers on the runner only
+        run: |
+          npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.56.1
+          ./node_modules/.bin/playwright-core install --with-deps chromium webkit
+      - name: Test with all external requests intercepted
+        run: |
+          node tools/browser.cjs chromium
+          node tools/browser.cjs webkit
