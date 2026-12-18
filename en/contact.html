@@ -118,33 +118,34 @@
           <input type="hidden" name="access_key" value="ec52df63-ed45-43d7-b378-68814e97be0b">
 
           <!-- Honeypot anti-spam field: real users cannot see this -->
-          <input type="text" name="company" style="display:none">
+          <input type="text" name="company" autocomplete="off" hidden>
 
           <div class="row-2">
             <div class="form-group">
-              <label>Email address*</label>
-              <input type="email" name="email" autocomplete="email" required>
+              <label for="contact-email">Email address*</label>
+              <input id="contact-email" type="email" name="email" autocomplete="email" required>
             </div>
             <div class="form-group">
-              <label>Last name*</label>
-              <input type="text" name="last_name" autocomplete="family-name" required>
+              <label for="contact-last_name">Last name*</label>
+              <input id="contact-last_name" type="text" name="last_name" autocomplete="family-name" required>
             </div>
           </div>
 
           <div class="row-2">
             <div class="form-group">
-              <label>First name*</label>
-              <input type="text" name="first_name" autocomplete="given-name" required>
+              <label for="contact-first_name">First name*</label>
+              <input id="contact-first_name" type="text" name="first_name" autocomplete="given-name" required>
             </div>
             <div class="form-group">
-              <label>Phone*</label>
-              <input type="tel" name="phone" autocomplete="tel" required>
+              <label for="contact-phone">Phone*</label>
+              <input id="contact-phone" type="tel" name="phone" autocomplete="tel" required>
             </div>
           </div>
 
           <div class="form-group">
-            <label>Message</label>
-            <textarea rows="5" name="message"></textarea>
+            <label for="contact-message">Message</label>
+            <p id="message-note">Please do not send health information or medical documents through this form. <a href="./privacy.html">Privacy policy</a></p>
+            <textarea aria-describedby="message-note" id="contact-message" rows="5" name="message"></textarea>
           </div>
 
           <label class="checkbox-line">
@@ -156,6 +157,7 @@
           <div class="h-captcha" data-captcha="true"></div>
 
           <button type="submit" class="btn-hero kontakt-btn">Send</button>
+          <p class="form-status" role="status" tabindex="-1"></p>
         </form>
       </div>
 
@@ -230,8 +232,6 @@
   </div>
 </div>
 
-<div class="success-popup" id="successPopup">✔ Your message has been sent successfully!</div>
-
 <script>
 function openImg(src, alt) {
   const lb = document.getElementById("imgLightbox");
@@ -267,60 +267,6 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 });
 
-let contactSubmitting = false;
-document.getElementById("kontaktForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  if (contactSubmitting) return;
-
-  const form = e.target;
-  const data = new FormData(form);
-
-  // Honeypot: if the hidden field is filled, it is likely a bot
-  if (data.get("company")) {
-    return;
-  }
-
-  // Block messages containing links
-  const message = data.get("message") || "";
-  if (/https?:\/\/|www\./i.test(message)) {
-    alert("Links are not allowed in the contact form.");
-    return;
-  }
-
-  contactSubmitting = true;
-  const submitButton = form.querySelector('button[type="submit"]');
-  submitButton.disabled = true;
-
-  try {
-    const response = await fetch(form.action, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: data
-    });
-
-    const result = await response.json().catch(() => null);
-    if (response.ok && result?.success === true) {
-      form.dispatchEvent(new Event("contact-form-success", { bubbles: true }));
-      const popup = document.getElementById("successPopup");
-      popup.classList.add("show");
-      form.reset();
-
-      if (window.hcaptcha) {
-        hcaptcha.reset();
-      }
-
-      setTimeout(() => popup.classList.remove("show"), 3000);
-    } else {
-      alert("❌ Sending failed. Please try again.");
-    }
-  } catch (err) {
-    alert("❌ Network error. Please check your connection and try again.");
-  } finally {
-    contactSubmitting = false;
-    submitButton.disabled = false;
-  }
-});
 </script>
 
 <script src="https://web3forms.com/client/script.js" async defer></script>

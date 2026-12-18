@@ -146,7 +146,7 @@ html, body { overflow-x: hidden; }
   display: inline-block;
   padding: 14px 30px;
   background: linear-gradient(180deg, var(--teal-light), var(--teal));
-  color: white;
+  color: var(--green);
   text-decoration: none;
   border: none;
   border-radius: 14px;
@@ -894,28 +894,13 @@ html, body { overflow-x: hidden; }
 }
 
 /* ===========================================
-   SUCCESS POPUP
+   CONTACT FEEDBACK
 =========================================== */
-.success-popup {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: #2ecc71;
-  color: white;
-  padding: 16px 22px;
-  border-radius: 12px;
-  font-size: 16px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-  opacity: 0;
-  transform: translateY(-15px);
-  transition: all .35s ease;
-  z-index: 9999;
-}
-
-.success-popup.show {
-  opacity: 1;
-  transform: translateY(0);
-}
+.form-status { color: var(--green); font-weight: 600; margin: 0; }
+.form-status:empty { display: none; }
+.form-status.error { color: #812121; }
+#message-note { margin: 0 0 8px; line-height: 1.5; }
+#message-note a { color: var(--green); }
 
 /* ===========================================
    MOBILE HEADER & HAMBURGER

@@ -116,33 +116,34 @@
           <input type="hidden" name="access_key" value="ec52df63-ed45-43d7-b378-68814e97be0b">
 
           <!-- Honeypot 防机器人：真实用户看不见 -->
-          <input type="text" name="company" style="display:none">
+          <input type="text" name="company" autocomplete="off" hidden>
 
           <div class="row-2">
             <div class="form-group">
-              <label>E-Mail-Adresse*</label>
-              <input type="email" name="email" autocomplete="email" required>
+              <label for="contact-email">E-Mail-Adresse*</label>
+              <input id="contact-email" type="email" name="email" autocomplete="email" required>
             </div>
             <div class="form-group">
-              <label>Name*</label>
-              <input type="text" name="nachname" autocomplete="family-name" required>
+              <label for="contact-nachname">Name*</label>
+              <input id="contact-nachname" type="text" name="nachname" autocomplete="family-name" required>
             </div>
           </div>
 
           <div class="row-2">
             <div class="form-group">
-              <label>Vorname*</label>
-              <input type="text" name="vorname" autocomplete="given-name" required>
+              <label for="contact-vorname">Vorname*</label>
+              <input id="contact-vorname" type="text" name="vorname" autocomplete="given-name" required>
             </div>
             <div class="form-group">
-              <label>Telefon*</label>
-              <input type="tel" name="telefon" autocomplete="tel" required>
+              <label for="contact-telefon">Telefon*</label>
+              <input id="contact-telefon" type="tel" name="telefon" autocomplete="tel" required>
             </div>
           </div>
 
           <div class="form-group">
-            <label>Nachricht</label>
-            <textarea rows="5" name="message"></textarea>
+            <label for="contact-message">Nachricht</label>
+            <p id="message-note">Bitte senden Sie über dieses Formular keine Gesundheitsdaten oder medizinischen Unterlagen. <a href="./datenschutz.html">Datenschutz</a></p>
+            <textarea aria-describedby="message-note" id="contact-message" rows="5" name="message"></textarea>
           </div>
 
           <label class="checkbox-line">
@@ -154,6 +155,7 @@
           <div class="h-captcha" data-captcha="true"></div>
 
           <button type="submit" class="btn-hero kontakt-btn">Absenden</button>
+          <p class="form-status" role="status" tabindex="-1"></p>
         </form>
       </div>
 
@@ -226,8 +228,6 @@
   </div>
 </div>
 
-<div class="success-popup" id="successPopup">✔ Ihre Nachricht wurde erfolgreich gesendet!</div>
-
 <script>
 function openImg(src, alt) {
   const lb = document.getElementById("imgLightbox");
@@ -263,60 +263,6 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 });
 
-let contactSubmitting = false;
-document.getElementById("kontaktForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  if (contactSubmitting) return;
-
-  const form = e.target;
-  const data = new FormData(form);
-
-  // Honeypot：隐藏字段被填写则判定为机器人
-  if (data.get("company")) {
-    return;
-  }
-
-  // 阻止留言中包含链接
-  const message = data.get("message") || "";
-  if (/https?:\/\/|www\./i.test(message)) {
-    alert("Links sind im Kontaktformular nicht erlaubt.");
-    return;
-  }
-
-  contactSubmitting = true;
-  const submitButton = form.querySelector('button[type="submit"]');
-  submitButton.disabled = true;
-
-  try {
-    const response = await fetch(form.action, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: data
-    });
-
-    const result = await response.json().catch(() => null);
-    if (response.ok && result?.success === true) {
-      form.dispatchEvent(new Event("contact-form-success", { bubbles: true }));
-      const popup = document.getElementById("successPopup");
-      popup.classList.add("show");
-      form.reset();
-
-      if (window.hcaptcha) {
-        hcaptcha.reset();
-      }
-
-      setTimeout(() => popup.classList.remove("show"), 3000);
-    } else {
-      alert("❌ Fehler beim Senden. Bitte versuchen Sie es erneut.");
-    }
-  } catch (err) {
-    alert("❌ Netzwerkfehler. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.");
-  } finally {
-    contactSubmitting = false;
-    submitButton.disabled = false;
-  }
-});
 </script>
 
 <script src="https://web3forms.com/client/script.js" async defer></script>

@@ -365,6 +365,71 @@ function loadFooter() {
     });
   }
 
+  function initContactForm() {
+    const form = document.getElementById("kontaktForm");
+    if (!form) return;
+    const submit = form.querySelector('button[type="submit"]');
+    const status = form.querySelector(".form-status");
+    const messages = isEnglishPage() ? {
+      sent: "Your message has been sent successfully.",
+      links: "Please remove links from your message.",
+      failed: "Sending failed. Please try again or contact us by phone.",
+      unknown: "Delivery could not be confirmed. Please call us before sending again."
+    } : {
+      sent: "Ihre Nachricht wurde erfolgreich gesendet.",
+      links: "Bitte entfernen Sie Links aus Ihrer Nachricht.",
+      failed: "Senden fehlgeschlagen. Bitte erneut versuchen oder uns anrufen.",
+      unknown: "Der Versand konnte nicht bestätigt werden. Bitte rufen Sie uns vor einem erneuten Versand an."
+    };
+
+    function report(key) {
+      status.classList.toggle("error", key !== "sent");
+      status.textContent = messages[key];
+      status.focus();
+    }
+
+    let pending = false;
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (pending) return;
+      const data = new FormData(form);
+      if (data.get("company")) return report("failed");
+      if (/https?:\/\/|www\./i.test(data.get("message") || "")) return report("links");
+
+      pending = true;
+      submit.disabled = true;
+      status.textContent = "";
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      let outcome = "unknown";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST", headers: { Accept: "application/json" }, body: data,
+          signal: controller.signal
+        });
+        const result = await response.json();
+        if (response.ok && result?.success === true) outcome = "sent";
+        else if (result?.success === false) outcome = "failed";
+      } catch {
+        // An interrupted response does not establish whether delivery succeeded.
+      } finally {
+        clearTimeout(timer);
+        pending = false;
+        submit.disabled = false;
+      }
+      if (outcome === "sent") {
+        form.dispatchEvent(new Event("contact-form-success", { bubbles: true }));
+        form.reset();
+      }
+      report(outcome);
+      try {
+        window.hcaptcha?.reset();
+      } catch {
+        // Widget cleanup must never change the delivery result.
+      }
+    });
+  }
+
   function initFaqAccordion() {
     document.querySelectorAll(".faq-question").forEach(btn => {
       if (btn.dataset.bound === "1") return;
@@ -388,6 +453,7 @@ function loadFooter() {
     loadHeader();
     loadFooter();
     initFaqAccordion();
+    initContactForm();
     initInteractionTracking();
     initConsent();
   });
