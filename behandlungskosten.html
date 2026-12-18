@@ -241,40 +241,25 @@
     </div>
   </section>
 
-  <section id="termin" style="max-width:900px; margin:60px auto; padding:0 20px;">
-    <h2 style="text-align:center; color:#0E2F24; margin-bottom:24px;">
+  <section id="termin">
+      <h2>
       Termin online buchen
     </h2>
-    <div id="terminBtn" style="text-align:center; padding:40px 0;">
-      <button onclick="loadCalendar()" class="btn-hero">
+    <div id="terminBtn" hidden>
+      <button type="button" class="btn-hero">
         Kalender öffnen
       </button>
     </div>
-    <div id="terminFrame" style="display:none;">
+    <div id="terminFrame" hidden>
       <iframe
-        id="calendarIframe"
-        width="100%"
-        height="600"
-        frameborder="0"
-        title="Termin bei TAI TCM GmbH buchen"
-        style="border-radius:12px;">
-      </iframe>
-    </div>
+        id="calendarIframe" height="600" title="Termin bei TAI TCM GmbH buchen"></iframe>
+      </div>
+      <p><a class="calendar-link" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0jOrw-hPHEO957S6RZcBGwPS0rY0i-FUDVJ6Sfv0rNPMCD3MPv0u5TgITgNzB7ugn0w7aoWx57?gv=true" target="_blank" rel="noopener noreferrer">Google Kalender in einem neuen Tab öffnen</a></p>
   </section>
 
   <div id="footer-placeholder"></div>
 
 </div>
-
-<script>
-function loadCalendar() {
-  document.getElementById("terminBtn").style.display = "none";
-  document.getElementById("terminFrame").style.display = "block";
-  document.getElementById("calendarIframe").src =
-    "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0jOrw-hPHEO957S6RZcBGwPS0rY0i-FUDVJ6Sfv0rNPMCD3MPv0u5TgITgNzB7ugn0w7aoWx57?gv=true";
-  document.getElementById("termin").scrollIntoView({behavior: "smooth"});
-}
-</script>
 
 </body>
 </html>

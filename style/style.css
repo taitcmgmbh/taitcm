@@ -672,19 +672,17 @@ html, body { overflow-x: hidden; }
   transition: transform 0.25s;
 }
 
-.faq-item.open .faq-question::after { content: "−"; }
+.faq-item[open] .faq-question::after { content: "−"; }
 
 .faq-answer {
-  display: none;
   padding-bottom: 25px;
   font-size: 17px;
   line-height: 1.7;
   color: var(--green-light);
 }
 
-.faq-item.open .faq-answer { display: block; }
-
-.faq-question[aria-expanded="true"]::after { content: "−"; }
+.faq-question { display: block; list-style: none; }
+.faq-question::-webkit-details-marker { display: none; }
 .faq-question[aria-expanded="false"]::after { content: "＋"; }
 
 /* ===========================================
@@ -849,49 +847,41 @@ html, body { overflow-x: hidden; }
    LIGHTBOX
 =========================================== */
 .lightbox {
-  position: fixed;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 99999;
-  padding: 20px;
-  background: rgba(0,0,0,0.85);
+  max-width: 94vw;
+  max-height: 94vh;
+  padding: 48px 12px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: white;
 }
-
-.lightbox.is-open { display: flex !important; }
-
-.lightbox__content {
-  position: relative;
-  max-width: 92vw;
-  max-height: 92vh;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
-  background: rgba(255,255,255,0.95);
-  padding: 18px;
-}
-
-.lightbox__img {
+.lightbox::backdrop { background: rgba(0,0,0,.85); }
+.lightbox img {
   display: block;
   max-width: 100%;
-  max-height: 80vh;
-  margin: 0 auto;
+  max-height: calc(90vh - 60px);
+  object-fit: contain;
 }
-
-.lightbox__close {
+.lightbox button {
   position: absolute;
-  top: 10px;
-  right: 12px;
+  top: 4px;
+  right: 8px;
   width: 40px;
   height: 40px;
   border: none;
   border-radius: 12px;
-  background: rgba(0,0,0,0.55);
-  color: #fff;
+  background: var(--green);
+  color: white;
   font-size: 26px;
   cursor: pointer;
 }
+.location-photo { max-width: 100%; }
+.location-photo img { max-width: 100%; height: auto; border-radius: 16px; }
+.cert-item { min-width: 0; }
+#termin { max-width: 900px; margin: 60px auto; padding: 0 20px; text-align: center; }
+#termin h2 { color: var(--green); margin-bottom: 24px; }
+#terminBtn { padding: 40px 0; }
+iframe { width: 100%; border: 0; border-radius: 12px; }
+.calendar-link { color: var(--green); }
 
 /* ===========================================
    CONTACT FEEDBACK

@@ -430,15 +430,49 @@ function loadFooter() {
     });
   }
 
-  function initFaqAccordion() {
-    document.querySelectorAll(".faq-question").forEach(btn => {
-      if (btn.dataset.bound === "1") return;
-      btn.dataset.bound = "1";
-      btn.setAttribute("aria-expanded", "false");
-      btn.addEventListener("click", () => {
-        const isOpen = btn.parentElement.classList.toggle("open");
-        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      });
+  function initGallery() {
+    const links = document.querySelectorAll("a[data-img]");
+    if (!links.length || !window.HTMLDialogElement) return;
+    const dialog = document.createElement("dialog");
+    dialog.className = "lightbox";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "×";
+    close.setAttribute("aria-label", isEnglishPage() ? "Close" : "Schliessen");
+    const image = new Image();
+    dialog.append(close, image);
+    document.body.append(dialog);
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    let opener;
+    dialog.addEventListener("close", () => {
+      image.removeAttribute("src");
+      opener.focus({ preventScroll: true });
+    });
+    links.forEach(link => link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      image.src = link.href;
+      image.alt = link.querySelector("img").alt;
+      dialog.setAttribute("aria-label", image.alt);
+      dialog.showModal();
+    }));
+  }
+
+  function initCalendar() {
+    const trigger = document.getElementById("terminBtn");
+    if (!trigger) return;
+    const frame = document.getElementById("calendarIframe");
+    trigger.hidden = false;
+    trigger.querySelector("button").addEventListener("click", () => {
+      frame.src = document.querySelector(".calendar-link").href;
+      trigger.hidden = true;
+      document.getElementById("terminFrame").hidden = false;
+      frame.focus({ preventScroll: true });
+      document.getElementById("termin").scrollIntoView();
     });
   }
 
@@ -452,7 +486,8 @@ function loadFooter() {
   document.addEventListener("DOMContentLoaded", function () {
     loadHeader();
     loadFooter();
-    initFaqAccordion();
+    initCalendar();
+    initGallery();
     initContactForm();
     initInteractionTracking();
     initConsent();

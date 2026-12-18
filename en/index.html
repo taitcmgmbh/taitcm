@@ -194,24 +194,22 @@
       </div>
       <div class="clinic-photos__grid clinic-photos__grid--two">
         <figure class="clinic-photo">
-          <button class="clinic-photo__btn" type="button"
-            data-img="../assets/Akupunktur-Raum-Oerlikon.webp"
+          <a class="clinic-photo__btn" href="../assets/Akupunktur-Raum-Oerlikon.webp" data-img="../assets/Akupunktur-Raum-Oerlikon.webp"
             data-alt="Acupuncture treatment room in Zurich Oerlikon"
             aria-label="Enlarge image: Acupuncture room">
             <img src="../assets/Akupunktur-Raum-Oerlikon.webp"
                  alt="Acupuncture treatment room in Zurich Oerlikon"
                  width="600" height="400" loading="lazy">
-          </button>
+          </a>
         </figure>
         <figure class="clinic-photo">
-          <button class="clinic-photo__btn" type="button"
-            data-img="../assets/Massage-Raum-Oerlikon.webp"
+          <a class="clinic-photo__btn" href="../assets/Massage-Raum-Oerlikon.webp" data-img="../assets/Massage-Raum-Oerlikon.webp"
             data-alt="Massage treatment room in Zurich Oerlikon"
             aria-label="Enlarge image: Massage room">
             <img src="../assets/Massage-Raum-Oerlikon.webp"
                  alt="Massage treatment room in Zurich Oerlikon"
                  width="600" height="400" loading="lazy">
-          </button>
+          </a>
         </figure>
       </div>
     </section>
@@ -259,25 +257,20 @@
       </div>
     </section>
 
-    <section id="termin" style="max-width:900px; margin:60px auto; padding:0 20px;">
-      <h2 style="text-align:center; color:#0E2F24; margin-bottom:24px;">
+    <section id="termin">
+      <h2>
         Book Appointment Online
       </h2>
-      <div id="terminBtn" style="text-align:center; padding:40px 0;">
-        <button onclick="loadCalendar()" class="btn-hero">
+      <div id="terminBtn" hidden>
+        <button type="button" class="btn-hero">
           Open Calendar
         </button>
       </div>
-      <div id="terminFrame" style="display:none;">
+      <div id="terminFrame" hidden>
         <iframe
-          id="calendarIframe"
-          width="100%"
-          height="600"
-          frameborder="0"
-          title="Book appointment at TAI TCM GmbH"
-          style="border-radius:12px;">
-        </iframe>
+          id="calendarIframe" height="600" title="Book appointment at TAI TCM GmbH"></iframe>
       </div>
+      <p><a class="calendar-link" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0jOrw-hPHEO957S6RZcBGwPS0rY0i-FUDVJ6Sfv0rNPMCD3MPv0u5TgITgNzB7ugn0w7aoWx57?gv=true" target="_blank" rel="noopener noreferrer">Open Google Calendar in a new tab</a></p>
     </section>
 
   </main>
@@ -285,16 +278,6 @@
   <div id="footer-placeholder"></div>
 
 </div>
-
-<script>
-function loadCalendar() {
-  document.getElementById("terminBtn").style.display = "none";
-  document.getElementById("terminFrame").style.display = "block";
-  document.getElementById("calendarIframe").src =
-    "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0jOrw-hPHEO957S6RZcBGwPS0rY0i-FUDVJ6Sfv0rNPMCD3MPv0u5TgITgNzB7ugn0w7aoWx57?gv=true";
-  document.getElementById("termin").scrollIntoView({behavior: "smooth"});
-}
-</script>
 
 </body>
 </html>
