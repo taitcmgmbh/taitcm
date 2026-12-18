@@ -40,6 +40,10 @@ async function run(browser) {
     await visible('main');
     for (const width of widths) {
       await page.setViewportSize({ width, height: 844 });
+      const captcha = page.locator('.h-captcha');
+      if (await captcha.count()) {
+        assert((await captcha.boundingBox()).width >= 304, file + ' captcha @ ' + width);
+      }
       const overflow = await page.evaluate(() => [...document.querySelectorAll('body *')]
         .filter(el => {
           const r = el.getBoundingClientRect();

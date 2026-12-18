@@ -369,7 +369,17 @@ body { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 850px) {
-  .kontakt-container { flex-direction: column; }
+  .kontakt-container {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 32px 16px;
+  }
+  .kontakt-left, .kontakt-right { flex: auto; }
+}
+
+/* Leave room for a standard 304px verification widget on small phones. */
+@media (max-width: 367px) {
+  .kontakt-container { margin-inline: -8px; padding-inline: 0; }
 }
 
 .contact-section {
@@ -884,7 +894,7 @@ body { overflow-wrap: anywhere; }
 #termin { max-width: 900px; margin: 60px auto; padding: 0 20px; text-align: center; }
 #termin h2 { color: var(--green); margin-bottom: 24px; }
 #terminBtn { padding: 40px 0; }
-iframe { width: 100%; border: 0; border-radius: 12px; }
+#calendarIframe, .map iframe { width: 100%; border: 0; border-radius: 12px; }
 .calendar-link { color: var(--green); }
 
 /* ===========================================
