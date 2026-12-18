@@ -244,11 +244,13 @@
     const messages = isEnglishPage() ? {
       sent: "Your message has been sent successfully.",
       links: "Please remove links from your message.",
+      captcha: "Please complete the security check. If unavailable, please call us.",
       failed: "Sending failed. Please try again or contact us by phone.",
       unknown: "Delivery could not be confirmed. Please call us before sending again."
     } : {
       sent: "Ihre Nachricht wurde erfolgreich gesendet.",
       links: "Bitte entfernen Sie Links aus Ihrer Nachricht.",
+      captcha: "Bitte lösen Sie die Sicherheitsprüfung. Falls sie nicht verfügbar ist, rufen Sie uns bitte an.",
       failed: "Senden fehlgeschlagen. Bitte erneut versuchen oder uns anrufen.",
       unknown: "Der Versand konnte nicht bestätigt werden. Bitte rufen Sie uns vor einem erneuten Versand an."
     };
@@ -266,6 +268,11 @@
       const data = new FormData(form);
       if (data.get("company")) return report("failed");
       if (/https?:\/\/|www\./i.test(data.get("message") || "")) return report("links");
+
+      // Client feedback only. The form provider must verify this token server-side.
+      if (form.querySelector(".h-captcha") && !data.get("h-captcha-response")) {
+        return report("captcha");
+      }
 
       pending = true;
       submit.disabled = true;

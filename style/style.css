@@ -609,7 +609,8 @@ body { overflow-wrap: anywhere; }
   line-height: 1.4;
 }
 
-.checkbox-line input {
+.kontakt-form .checkbox-line input[type="checkbox"] {
+  flex: 0 0 18px;
   margin-top: 4px;
   width: 18px;
   height: 18px;
@@ -822,6 +823,7 @@ body { overflow-wrap: anywhere; }
 }
 
 .cert-item img {
+  height: auto;
   width: 100%;
   max-width: 360px;
   display: block;
@@ -1097,3 +1099,20 @@ iframe { width: 100%; border: 0; border-radius: 12px; }
   .hero-content h1 { font-size: 28px; }
   .card { padding-inline: 16px; }
 }
+
+[hidden] { display: none !important; }
+.back-home { margin-top: 40px; }
+.practice-facts, .location-photos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.practice-facts { padding: 40px 20px; text-align: center; }
+.practice-facts > div { padding: 0 40px; }
+.practice-facts > div:not(:last-child) { border-right: 1px solid rgba(14,47,36,.2); }
+.practice-facts > div > :first-child { font-size: 32px; font-weight: 800; color: var(--green); }
+.practice-facts > div > :last-child { font-size: 14px; color: var(--green-mid); margin-top: 4px; }
+.location-photos { gap: 40px; }
+.map { margin-top: 50px; }
+.map h2 { margin-bottom: 20px; color: var(--green); }
+.map iframe { max-width: 1100px; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
